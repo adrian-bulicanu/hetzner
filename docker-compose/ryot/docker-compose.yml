@@ -9,7 +9,7 @@ services:
       - TZ=Europe/Chisinau
       - POSTGRES_DB=postgres
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_PASSWORD=${RYOT_DB_PASSWORD:?Set RYOT_DB_PASSWORD in the local .env file}
 
   ryot:
     image: ignisda/ryot:v10 # or ghcr.io/ignisda/ryot:v10
@@ -20,11 +20,11 @@ services:
       - "8000:8000"
     environment:
       - TZ=Europe/Chisinau
-      - DATABASE_URL=postgres://postgres:postgres@ryot-db:5432/postgres # REQUIRED
-      - SERVER_ADMIN_ACCESS_TOKEN=asdfsdafsdfdsf # REQUIRED: set to a long random string
+      - DATABASE_URL=postgres://postgres:${RYOT_DB_PASSWORD:?Set RYOT_DB_PASSWORD in the local .env file}@ryot-db:5432/postgres # REQUIRED
+      - SERVER_ADMIN_ACCESS_TOKEN=${SERVER_ADMIN_ACCESS_TOKEN:?Set SERVER_ADMIN_ACCESS_TOKEN in the local .env file} # REQUIRED: set to a long random string
       - DISABLE_TELEMETRY=true
-      - MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN=eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhYzk0NTI1MmVlNDU0ODExZjBiNGYxNjFmMTUwODZmYiIsIm5iZiI6MTc1NjA0MDE5MS42NjYsInN1YiI6IjY4YWIwYmZmMDkxMWNiODI0ZjZjZTU1MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.tECIC1utYqBuWXHIPAEkZVt8TwJKwbO7tQlgDz-vsnk
-      - SERVER_IMPORTER_TRAKT_CLIENT_ID=29be89b046cf655ce9f72fc60c5eb648d01de6808cd6892416da2c5ff53eb50f
+      - MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN=${MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN:?Set MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN in the local .env file}
+      - SERVER_IMPORTER_TRAKT_CLIENT_ID=${SERVER_IMPORTER_TRAKT_CLIENT_ID:?Set SERVER_IMPORTER_TRAKT_CLIENT_ID in the local .env file}
 
 volumes:
   postgres_storage:

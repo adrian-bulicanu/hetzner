@@ -1,1 +1,6 @@
 docker-compose/ghostfolio/.env
+
+# Local configuration only; keep templates versioned
+.env
+.env.*
+!.env.example
